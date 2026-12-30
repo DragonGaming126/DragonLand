@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#11111b" />
+  <meta name="description" content="Suivi local du challenge annuel de pompes." />
+  <title>Push-up Challenge Tracker</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#dashboard"><span class="brand-mark">P</span><span>Push-up <b>Challenge</b></span></a>
+      <nav aria-label="Navigation principale">
+        <button class="nav-link active" data-view="dashboard">▦ <span>Tableau de bord</span></button>
+        <button class="nav-link" data-view="tracking">◎ <span>Live tracking</span></button>
+        <button class="nav-link" data-view="calendar">▦ <span>Calendrier</span></button>
+        <button class="nav-link" data-view="statistics">↗ <span>Statistiques</span></button>
+        <button class="nav-link" data-view="profile">◉ <span>Mon profil</span></button>
+        <button class="nav-link" data-view="settings">⚙ <span>Paramètres</span></button>
+      </nav>
+      <div class="sidebar-bottom"><span class="status-dot"></span> Données stockées sur cet appareil</div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow" id="today-label">CHALLENGE 2027</p><h1 id="page-title">Tableau de bord</h1></div>
+        <div class="top-actions"><span class="year-pill">2027 CHALLENGE</span><button class="icon-button" id="theme-toggle" aria-label="Changer de thème">◐</button></div>
+      </header>
+
+      <section class="view active" id="view-dashboard">
+        <div class="welcome-row"><div><p class="muted">Chaque répétition compte.</p><h2 id="welcome-title">Prêt à relever le défi ?</h2></div><div class="day-chip" id="day-chip">JOUR — / 365</div></div>
+        <div class="hero-card">
+          <div class="hero-copy"><span class="eyebrow">OBJECTIF DU JOUR</span><div class="hero-number"><strong id="today-count">0</strong><span>/ <span id="today-goal">1</span> pompes</span></div><div class="progress-track"><div id="today-progress" class="progress-fill"></div></div><p id="remaining-text" class="muted">Encore 1 pompe pour valider ta journée.</p><button class="primary-button" data-goto="tracking">Commencer une session <span>→</span></button></div>
+          <div class="hero-ring" id="hero-ring"><div><strong id="hero-percent">0%</strong><span>complété</span></div></div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon purple">↗</span><p class="muted">Total réalisé</p><strong id="total-count">0</strong><small>pompes validées</small></article>
+          <article class="stat-card"><span class="stat-icon green">✓</span><p class="muted">Jours réussis</p><strong id="success-days">0</strong><small>sur 365 jours</small></article>
+          <article class="stat-card"><span class="stat-icon orange">⚡</span><p class="muted">Série actuelle</p><strong id="current-streak">0</strong><small>jours consécutifs</small></article>
+          <article class="stat-card"><span class="stat-icon blue">◎</span><p class="muted">Progression annuelle</p><strong id="annual-percent">0%</strong><small>du challenge réalisé</small></article>
+        </div>
+        <div class="content-grid"><article class="panel"><div class="panel-heading"><div><h3>Cette semaine</h3><p class="muted">Tes objectifs jour après jour</p></div><button class="text-button" data-goto="calendar">Voir le calendrier →</button></div><div class="week-strip" id="week-strip"></div></article>
+        <article class="panel"><div class="panel-heading"><div><h3>Ajouter des pompes</h3><p class="muted">Enregistre une session manuellement</p></div></div><form id="quick-add" class="quick-add"><label for="quick-count">Répétitions réalisées</label><div class="quick-controls"><input id="quick-count" type="number" min="1" max="1000" value="5" required /><button class="primary-button" type="submit">Ajouter +</button></div></form><p class="fine-print">Tu peux cumuler plusieurs sessions dans la même journée.</p></article></div>
+      </section>
+
+      <section class="view" id="view-tracking">
+        <div class="section-intro"><div><h2>Détection des pompes</h2><p class="muted">Place ton téléphone de profil, avec le corps visible en entier.</p></div><span class="live-badge"><i></i> TRAITEMENT LOCAL</span></div>
+        <div class="tracking-layout"><article class="panel camera-panel"><div class="camera-frame"><video id="camera" playsinline muted></video><canvas id="pose-canvas"></canvas><div class="camera-placeholder" id="camera-placeholder"><div class="camera-symbol">◎</div><strong>Caméra inactive</strong><span>Autorise l'accès à la caméra pour commencer.</span></div><div class="camera-hud"><span id="camera-state">EN ATTENTE</span><span id="pose-state">Pose : —</span></div></div><div class="camera-actions"><button class="primary-button" id="start-camera">Activer la caméra</button><button class="secondary-button" id="stop-camera" disabled>Arrêter</button></div><p class="fine-print">La vidéo est analysée directement dans ton navigateur et n'est pas envoyée à un serveur. Une bonne lumière et une vue de profil améliorent la détection.</p></article>
+        <article class="panel counter-panel"><span class="eyebrow">RÉPÉTITIONS VALIDÉES</span><strong class="live-count" id="live-count">0</strong><div class="live-goal"><span>Objectif du jour</span><b id="live-goal">1</b></div><div class="progress-track"><div class="progress-fill" id="live-progress"></div></div><div class="rep-feedback" id="rep-feedback">Active la caméra pour lancer la détection.</div><div class="manual-box"><h3>Mode manuel</h3><p class="muted">Pour corriger ou compléter ton suivi.</p><div class="manual-controls"><button class="secondary-button" id="manual-minus">− 1</button><button class="secondary-button" id="manual-plus">+ 1</button><button class="secondary-button" id="manual-five">+ 5</button></div><button class="primary-button full-width" id="save-session">Enregistrer la session</button></div></article></div>
+        <div class="panel tracking-note"><b>À savoir sur la détection</b><p class="muted">La première version détecte un cycle descente-remontée à partir de l'angle des coudes. Elle constitue une aide au comptage, pas une certification biomécanique : vérifie le cadrage et le résultat. Tu peux toujours utiliser le mode manuel.</p></div>
+      </section>
+
+      <section class="view" id="view-calendar"><div class="section-intro"><div><h2>Calendrier du challenge</h2><p class="muted">Une vue complète de tes 365 jours.</p></div><div class="legend"><span><i class="legend-success"></i> Réussi</span><span><i class="legend-partial"></i> Partiel</span><span><i class="legend-missed"></i> Raté</span></div></div><div class="calendar-year" id="calendar-year"></div><div class="panel selected-day-panel" id="selected-day-panel"><h3>Sélectionne une journée</h3><p class="muted">Tu pourras consulter le détail de tes répétitions et sessions.</p></div></section>
+
+      <section class="view" id="view-statistics"><div class="section-intro"><div><h2>Statistiques</h2><p class="muted">Mesure ta régularité et ton volume de travail.</p></div></div><div class="stats-grid"><article class="stat-card"><p class="muted">Pompes réalisées</p><strong id="stats-total">0</strong><small>total cumulé</small></article><article class="stat-card"><p class="muted">Moyenne / jour écoulé</p><strong id="stats-average">0</strong><small>pompes par jour</small></article><article class="stat-card"><p class="muted">Meilleure journée</p><strong id="stats-best">0</strong><small>pompes en une journée</small></article><article class="stat-card"><p class="muted">Jours partiels</p><strong id="stats-partial">0</strong><small>journées commencées</small></article></div><article class="panel chart-panel"><div class="panel-heading"><div><h3>Volume mensuel</h3><p class="muted">Pompes enregistrées par mois</p></div></div><div id="monthly-chart" class="bar-chart"></div></article></section>
+
+      <section class="view" id="view-profile"><div class="section-intro"><div><h2>Mon profil</h2><p class="muted">Personnalise ton espace. Tous les champs sont facultatifs.</p></div></div><div class="profile-layout"><article class="panel profile-card"><div class="avatar" id="avatar-preview">D</div><label class="upload-button" for="avatar-input">Choisir une photo de profil</label><input id="avatar-input" type="file" accept="image/*" hidden /><label for="username">Nom d'utilisateur</label><input id="username" type="text" maxlength="24" placeholder="Ton pseudo" /><label for="weight">Poids actuel (kg)</label><input id="weight" type="number" min="20" max="300" step="0.1" placeholder="Facultatif" /><button class="primary-button full-width" id="save-profile">Enregistrer le profil</button></article><article class="panel evolution-panel"><h3>Évolution physique</h3><p class="muted">Ajoute des photos datées pour suivre ton évolution.</p><label class="upload-button" for="progress-input">＋ Ajouter une photo d'évolution</label><input id="progress-input" type="file" accept="image/*" hidden /><div id="progress-photos" class="progress-photos"><p class="empty-state">Aucune photo ajoutée pour le moment.</p></div><p class="fine-print">Tes photos restent dans le stockage local de ce navigateur. Pense à exporter tes données pour les sauvegarder.</p></article></div></section>
+
+      <section class="view" id="view-settings"><div class="section-intro"><div><h2>Paramètres</h2><p class="muted">Gère l'apparence et tes données.</p></div></div><article class="panel settings-panel"><div class="setting-row"><div><b>Apparence</b><p class="muted">Choisis ton thème préféré.</p></div><select id="theme-select"><option value="dark">Sombre</option><option value="light">Clair</option><option value="system">Système</option></select></div><div class="setting-row"><div><b>Challenge</b><p class="muted">1er janvier au 31 décembre 2027 · 66 795 pompes au total.</p></div><span class="year-pill">2027</span></div><div class="setting-row"><div><b>Exporter mes données</b><p class="muted">Télécharge une sauvegarde JSON de ton profil et de tes journées.</p></div><button class="secondary-button" id="export-data">Exporter</button></div><div class="setting-row"><div><b>Importer une sauvegarde</b><p class="muted">Restaure une sauvegarde précédemment exportée.</p></div><label class="secondary-button file-label" for="import-data">Importer</label><input id="import-data" type="file" accept="application/json" hidden /></div><div class="setting-row danger-row"><div><b>Réinitialiser les données</b><p class="muted">Supprime le profil, les photos et toutes les sessions locales.</p></div><button class="danger-button" id="reset-data">Tout effacer</button></div></article><p class="fine-print">Version prototype · Les données ne sont pas synchronisées entre appareils.</p></section>
+      <footer>Push-up Challenge Tracker <span>·</span> Challenge 2027 <span>·</span> Tes données, ton appareil.</footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

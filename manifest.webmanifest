@@ -1,0 +1,9 @@
+{
+  "name": "Push-up Challenge Tracker",
+  "short_name": "Push-up 2027",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0d0d15",
+  "theme_color": "#11111b",
+  "description": "Suivi local du challenge annuel de pompes."
+}
